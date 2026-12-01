@@ -145,15 +145,23 @@ h2{font-size:clamp(26px,3.4vw,38px);line-height:1.15;margin:0 0 10px;font-weight
 <footer class="foot"><p>Продавец — ИП Золотарев Юрий Николаевич, ИНН 183474446770, ОГРНИП 320183200041847.</p><p>Сайт сделан веб-агентством «Всети» по материалам открытого сайта автошколы. <a href="https://vseti-site.ru/" target="_blank" rel="noopener">Наш сайт</a></p></footer>
 </div>
 <script>(function(){var els=[].slice.call(document.querySelectorAll('.sec .card,.steps li'));if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;els.forEach(function(e){e.classList.add('rv')});var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}})},{rootMargin:'0px 0px -8% 0px'});els.forEach(function(e){io.observe(e)})})();</script>
-<style>.f>p.anim{overflow:hidden}</style>
+<style>html{overflow-anchor:none}.f>p.anim{overflow:hidden}</style>
 <script>(function(){var mq=matchMedia('(max-width:860px)'),items=[].slice.call(document.querySelectorAll('details.f'));if(!items.length)return;
 if(matchMedia('(prefers-reduced-motion:reduce)').matches){if(mq.matches)items.forEach(function(d){d.open=true});return}
-function go(d,show){var p=d.querySelector('p');d._s=show;if(d._a){d._a.onfinish=null;d._a.cancel();d._a=null;p.classList.remove('anim')}if(show)d.open=true;var h=p.offsetHeight;if(!p.animate||!h){d.open=show;return}
+function stop(d){if(d._a){d._a.onfinish=null;d._a.cancel();d._a=null;d.querySelector('p').classList.remove('anim')}}
+function go(d,show){var p=d.querySelector('p');d._s=show;stop(d);if(show)d.open=true;var h=p.offsetHeight;if(!p.animate||!h){d.open=show;return}
 p.classList.add('anim');var a=d._a=p.animate(show?[{height:'0px',opacity:0},{height:h+'px',opacity:1}]:[{height:h+'px',opacity:1},{height:'0px',opacity:0}],{duration:450,easing:'ease'});
 a.onfinish=function(){p.classList.remove('anim');d._a=null;if(!show)d.open=false}}
-items.forEach(function(d){d.querySelector('summary').addEventListener('click',function(e){e.preventDefault();d.dataset.auto='1';go(d,!(d._s===undefined?d.open:d._s))})});
-if(!('IntersectionObserver' in window))return;
-var io=new IntersectionObserver(function(es){if(!mq.matches)return;es.forEach(function(x){var d=x.target.parentNode;if(!x.isIntersecting||d.dataset.auto)return;if(x.boundingClientRect.top<innerHeight*.2)return;d.dataset.auto='1';io.unobserve(x.target);if(!d.open)go(d,true)})},{rootMargin:'0px 0px -50% 0px'});
-items.forEach(function(d){io.observe(d.querySelector('summary'))})})();</script>
+items.forEach(function(d){d.querySelector('summary').addEventListener('click',function(e){e.preventDefault();d._m=1;go(d,!(d._s===undefined?d.open:d._s))})});
+var tick=0,idle=0,touch=0,anc=[].slice.call(document.querySelectorAll('.sec>*,.sec .card,footer'));
+function out(r,H){return r.bottom<0||r.top>H}
+function check(){tick=0;if(!mq.matches)return;var H=innerHeight;items.forEach(function(d){if(d._m||d.open)return;var r=d.querySelector('summary').getBoundingClientRect();if(r.top<H*.55&&r.bottom>H*.35)go(d,true)})}
+function rest(){idle=0;if(!mq.matches||touch)return;var H=innerHeight,off=[];items.forEach(function(d){if(!out(d.getBoundingClientRect(),H))return;d._m=0;if(d.open)off.push(d)});
+if(off.length){var a=null,t=0;for(var k=0;k<anc.length;k++){var r=anc[k].getBoundingClientRect();if(r.top>=0&&r.top<H&&r.height){a=anc[k];t=r.top;break}}
+off.forEach(function(d){stop(d);d.open=false;d._s=false});if(a){var dt=a.getBoundingClientRect().top-t;if(Math.abs(dt)>.5)scrollBy(0,dt)}}check()}
+function later(){clearTimeout(idle);idle=setTimeout(rest,200)}
+addEventListener('scroll',function(){if(!tick){tick=1;requestAnimationFrame(check)}later()},{passive:true});
+addEventListener('touchstart',function(){touch=1},{passive:true});addEventListener('touchend',function(){touch=0;later()},{passive:true});addEventListener('touchcancel',function(){touch=0;later()},{passive:true});
+addEventListener('resize',later);check()})();</script>
 </body>
 </html>
