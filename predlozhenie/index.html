@@ -16,7 +16,7 @@
 :root{--bg:#071a18;--bg2:#0a2523;--g1:#1b524c;--g2:#12403c;--tif:#84f4ea;--tif2:#3fd6c9;--gold:#c9a227;--gold2:#e8c766;--ink:#eafffd;--mute:rgba(234,255,253,.72);--line:rgba(132,244,234,.16);--pad:clamp(18px,5vw,64px)}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:radial-gradient(1200px 600px at 85% -10%,rgba(63,214,201,.18),transparent 60%),radial-gradient(900px 500px at -10% 30%,rgba(201,162,39,.10),transparent 60%),var(--bg);color:var(--ink);font:400 17px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-wrap:break-word}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-wrap:break-word}
 a{color:var(--tif)}
 .wrap{max-width:1120px;margin:0 auto;padding:0 var(--pad)}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
@@ -67,11 +67,26 @@ h2{font-size:clamp(26px,3.4vw,38px);line-height:1.15;margin:0 0 10px;font-weight
 .cta .btns{justify-content:center}
 .foot{padding:24px 0 40px;border-top:1px solid var(--line);color:var(--mute);font-size:13.5px}
 .foot p{margin:0 0 6px}
+.bgfx{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:var(--bg)}
+.bgfx i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;will-change:transform}
+.bgfx .b1{width:60vmax;height:60vmax;left:45%;top:-25vmax;background:radial-gradient(circle,#1b524c,transparent 65%);animation:drift1 26s ease-in-out infinite alternate}
+.bgfx .b2{width:50vmax;height:50vmax;left:-20vmax;top:35%;background:radial-gradient(circle,rgba(201,162,39,.45),transparent 65%);animation:drift2 32s ease-in-out infinite alternate}
+.bgfx .b3{width:40vmax;height:40vmax;right:-15vmax;bottom:-15vmax;background:radial-gradient(circle,rgba(63,214,201,.35),transparent 65%);animation:drift1 38s ease-in-out infinite alternate-reverse}
+.bgfx b{position:absolute;width:4px;height:4px;border-radius:50%;background:var(--gold2);box-shadow:0 0 10px 2px rgba(232,199,102,.7);opacity:0;animation:twinkle 4.5s ease-in-out infinite}
+@keyframes drift1{to{transform:translate(-12vmax,10vmax) scale(1.15)}}
+@keyframes drift2{to{transform:translate(14vmax,-8vmax) scale(1.1)}}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.6)}50%{opacity:.9;transform:scale(1)}}
+.price b,.plan .amt{background:linear-gradient(100deg,var(--gold2) 35%,#fff6cf 50%,var(--gold2) 65%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+@keyframes shine{from{background-position:120% 0}to{background-position:-120% 0}}
+.card{transition:transform .25s,border-color .25s}.card:hover{transform:translateY(-3px);border-color:rgba(132,244,234,.35)}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}.rv.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.bgfx i,.bgfx b,.price b,.plan .amt{animation:none}.bgfx b{opacity:.6}.rv{opacity:1;transform:none;transition:none}.card:hover{transform:none}}
 @media (max-width:860px){.hero{grid-template-columns:1fr}.dev{max-width:560px}.plans,.steps{grid-template-columns:1fr}}
 @media (max-width:420px){body{font-size:16px}.btn{width:100%}.back{padding:8px 12px;font-size:14px}}
 </style>
 </head>
 <body>
+<div class="bgfx" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><b style="left:12%;top:18%;animation-delay:0s"></b><b style="left:78%;top:12%;animation-delay:1.2s"></b><b style="left:64%;top:46%;animation-delay:2.4s"></b><b style="left:22%;top:64%;animation-delay:0.8s"></b><b style="left:88%;top:72%;animation-delay:3.1s"></b><b style="left:40%;top:88%;animation-delay:1.9s"></b><b style="left:52%;top:26%;animation-delay:3.6s"></b><b style="left:8%;top:84%;animation-delay:2.8s"></b></div>
 <div class="wrap">
 <header class="top"><a class="logo" href="https://vseti-site.ru/" target="_blank" rel="noopener">Все<span>ти</span><small>веб-агентство</small></a><a class="back" href="../">← На сайт «Джек»</a></header>
 
@@ -96,7 +111,7 @@ h2{font-size:clamp(26px,3.4vw,38px);line-height:1.15;margin:0 0 10px;font-weight
 <h2>Сколько стоит</h2>
 <div class="plans">
 <div class="card plan main"><h3>Готовый сайт</h3><p class="amt">9&nbsp;990&nbsp;₽</p><p class="per">без НДС, разово</p><ul class="ticks"><li>сайт целиком — в том виде, в каком вы его видите</li><li>перенос сайта на ваш домен</li><li>новый домен .ru или .рф на 1 год в подарок, оформляем на вас; продление со второго года — по цене регистратора, за ваш счёт</li></ul></div>
-<div class="card plan"><h3>Поддержка — по желанию</h3><p class="amt">599&nbsp;₽</p><p class="per">в месяц</p><ul class="ticks"><li>хостинг: сайт размещён на нашей площадке</li><li>защищённое соединение (https) и контроль, что сайт работает</li><li>регулярная проверка, что сайт открыт для Яндекса, Алисы и ИИ-поиска</li><li>мелкие правки текстов, цен и фото по вашему запросу</li><li>бот отвечает круглосуточно, специалист — в рабочее время</li></ul><p class="note">Без поддержки передадим сайт файлами для вашего хостинга.</p></div>
+<div class="card plan"><h3>Поддержка — по желанию</h3><p class="amt">599&nbsp;₽</p><p class="per">в месяц</p><ul class="ticks"><li>размещение сайта на нашей площадке и защищённое соединение (https)</li><li>мелкие правки текстов, цен и фото — до 3 в месяц</li><li>отвечаем на вопросы в рабочее время</li></ul><p class="note">Продление домена в 599 ₽ не входит. Без поддержки передадим сайт файлами для вашего хостинга.</p></div>
 </div>
 <p class="note">Условия — в договоре, пришлём его вместе со счётом.</p>
 </section>
@@ -128,5 +143,6 @@ h2{font-size:clamp(26px,3.4vw,38px);line-height:1.15;margin:0 0 10px;font-weight
 
 <footer class="foot"><p>Продавец — ИП Золотарев Юрий Николаевич, ИНН 183474446770, ОГРНИП 320183200041847.</p><p>Сайт сделан веб-агентством «Всети» по материалам открытого сайта автошколы. <a href="https://vseti-site.ru/" target="_blank" rel="noopener">Наш сайт</a></p></footer>
 </div>
+<script>(function(){var els=[].slice.call(document.querySelectorAll('.sec .card,.steps li'));if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;els.forEach(function(e){e.classList.add('rv')});var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}})},{rootMargin:'0px 0px -8% 0px'});els.forEach(function(e){io.observe(e)})})();</script>
 </body>
 </html>
