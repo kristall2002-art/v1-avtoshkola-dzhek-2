@@ -145,30 +145,33 @@ h2{font-size:clamp(26px,3.4vw,38px);line-height:1.15;margin:0 0 10px;font-weight
 <footer class="foot"><p>Продавец — ИП Золотарев Юрий Николаевич, ИНН 183474446770, ОГРНИП 320183200041847.</p><p>Сайт сделан веб-агентством «Всети» по материалам открытого сайта автошколы. <a href="https://vseti-site.ru/" target="_blank" rel="noopener">Наш сайт</a></p></footer>
 </div>
 <script>(function(){var els=[].slice.call(document.querySelectorAll('.sec .card,.steps li'));if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;els.forEach(function(e){e.classList.add('rv')});var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}})},{rootMargin:'0px 0px -8% 0px'});els.forEach(function(e){io.observe(e)})})();</script>
-<style>.f>p.anim{overflow:hidden}</style>
-<script>(function(){var mq=matchMedia('(max-width:860px)'),items=[].slice.call(document.querySelectorAll('details.f'));if(!items.length)return;
-if(matchMedia('(prefers-reduced-motion:reduce)').matches){if(mq.matches)items.forEach(function(d){d.open=true});return}
-var nat=!!(window.CSS&&CSS.supports&&CSS.supports('overflow-anchor','auto'));
+<style>.f>p.anim{overflow:hidden}#dzdbg{position:fixed;left:4px;right:4px;bottom:4px;z-index:9999;font:10px/1.35 monospace;color:#7dff8a;background:rgba(0,0,0,.82);padding:5px 7px;border-radius:6px;pointer-events:none;white-space:pre-wrap;word-break:break-all}</style>
+<script>(function(){var V='20261201d',dbg=/[?&]debug=1/.test(location.search),c={s:0,b:0,e:0,ts:0,te:0,tc:0,io:0,o:0,x:0,f:0};
+var mq=matchMedia('(max-width:860px)'),items=[].slice.call(document.querySelectorAll('details.f'));if(!items.length)return;
+var red=matchMedia('(prefers-reduced-motion:reduce)').matches,saf=!(window.CSS&&CSS.supports&&CSS.supports('overflow-anchor','auto')),box=null,dq=0;
+function dshow(){if(!dbg||dq)return;dq=1;requestAnimationFrame(function(){dq=0;if(!box){box=document.createElement('div');box.id='dzdbg';document.body.appendChild(box)}var n=0;items.forEach(function(d){if(d.open)n++});
+box.textContent='версия '+V+' | экран '+innerWidth+'x'+innerHeight+' | телефон '+(mq.matches?'да':'нет')+' | без анимаций '+(red?'да':'нет')+' | режим '+(saf?'safari':'сразу')+'\nраскрыто '+n+' из '+items.length+' | раскрыл '+c.o+' | свернул '+c.x+' | поправок '+c.f+' | IO '+c.io+'\nсобытия: scroll '+c.s+', body '+c.b+', scrollend '+c.e+', палец '+c.ts+'/'+c.te+'/'+c.tc+'\n'+navigator.userAgent})}
+if(dbg){addEventListener('scroll',function(){c.s++;dshow()},{passive:true});document.body.addEventListener('scroll',function(){c.b++;dshow()},{passive:true});document.addEventListener('scrollend',function(){c.e++;dshow()},{passive:true});
+addEventListener('touchstart',function(){c.ts++;dshow()},{passive:true});addEventListener('touchend',function(){c.te++;dshow()},{passive:true});addEventListener('touchcancel',function(){c.tc++;dshow()},{passive:true});dshow()}
+if(red){if(mq.matches)items.forEach(function(d){d.open=true});dshow();return}
+if(!('IntersectionObserver' in window))return;
+document.documentElement.style.overflowAnchor='none';
 function stop(d){if(d._a){d._a.onfinish=null;d._a.cancel();d._a=null;d.querySelector('p').classList.remove('anim')}}
-function go(d,show){var p=d.querySelector('p');d._s=show;stop(d);if(show)d.open=true;var h=p.offsetHeight;if(!p.animate||!h){d.open=show;return}
+function go(d,show){var p=d.querySelector('p');d._s=show;stop(d);if(show){d.open=true;c.o++}var h=p.offsetHeight;if(!p.animate||!h){d.open=show;return}
 p.classList.add('anim');var a=d._a=p.animate(show?[{height:'0px',opacity:0},{height:h+'px',opacity:1}]:[{height:h+'px',opacity:1},{height:'0px',opacity:0}],{duration:450,easing:'ease'});
-a.onfinish=function(){p.classList.remove('anim');d._a=null;if(!show)d.open=false}}
-function shut(d){stop(d);d.open=false;d._s=false}
-items.forEach(function(d){d.querySelector('summary').addEventListener('click',function(e){e.preventDefault();d._m=1;go(d,!(d._s===undefined?d.open:d._s))})});
-var tick=0,idle=0,touch=0,lt=0,anc=[].slice.call(document.querySelectorAll('.sec>*,.sec .card,footer'));
-function out(r,H){return r.bottom<0||r.top>H}
-function check(){tick=0;if(!mq.matches)return;var H=innerHeight;items.forEach(function(d){var r=d.getBoundingClientRect();
-if(out(r,H)){d._m=0;if(nat&&d.open)shut(d);return}
-if(d._m||d.open)return;var q=d.querySelector('summary').getBoundingClientRect();if(q.top<H*.55&&q.bottom>H*.35)go(d,true)})}
-function rest(force){idle=0;if(!mq.matches)return;if(!force&&touch&&Date.now()-lt<1500){later();return}touch=0;var H=innerHeight,off=[];
-items.forEach(function(d){if(!out(d.getBoundingClientRect(),H))return;d._m=0;if(d.open)off.push(d)});
-if(off.length){var a=null,t=0;if(!nat)for(var k=0;k<anc.length;k++){var r=anc[k].getBoundingClientRect();if(r.top>=0&&r.top<H&&r.height){a=anc[k];t=r.top;break}}
-off.forEach(shut);if(a){var dt=a.getBoundingClientRect().top-t;if(Math.abs(dt)>.5)scrollBy(0,dt)}}check()}
-function later(){clearTimeout(idle);idle=setTimeout(rest,220)}
-addEventListener('scroll',function(){if(!tick){tick=1;requestAnimationFrame(check)}later()},{passive:true});
-addEventListener('scrollend',function(){clearTimeout(idle);rest(1)},{passive:true});
-function td(){touch=1;lt=Date.now()}function tu(){touch=0;later()}
-addEventListener('touchstart',td,{passive:true});addEventListener('touchmove',td,{passive:true});addEventListener('touchend',tu,{passive:true});addEventListener('touchcancel',tu,{passive:true});
-addEventListener('resize',later);check()})();</script>
+a.onfinish=function(){p.classList.remove('anim');d._a=null;if(!show)d.open=false;dshow()}}
+function shut(d){stop(d);d.open=false;d._s=false;c.x++}
+items.forEach(function(d){d.querySelector('summary').addEventListener('click',function(e){e.preventDefault();d._m=1;go(d,!(d._s===undefined?d.open:d._s));dshow()})});
+var anc=[].slice.call(document.querySelectorAll('.sec>*,.sec .card,footer')),pend=[],tm=0;
+function probe(H){for(var k=0;k<anc.length;k++){var r=anc[k].getBoundingClientRect();if(r.top>=0&&r.top<H&&r.height)return [anc[k],r.top]}return null}
+function fix(dt){var y=pageYOffset;scrollBy(0,dt);if(Math.abs(pageYOffset-y)<.5)document.body.scrollTop+=dt;c.f++}
+function flush(){tm=0;var H=innerHeight,list=pend.filter(function(d){var r=d.getBoundingClientRect();return d.open&&(r.bottom<0||r.top>H)});pend=[];if(!list.length)return;
+var up=list.some(function(d){return d.getBoundingClientRect().bottom<0}),a=up?probe(H):null;list.forEach(shut);if(a){var dt=a[0].getBoundingClientRect().top-a[1];if(Math.abs(dt)>.5)fix(dt)}dshow()}
+function later(){clearTimeout(tm);tm=setTimeout(flush,250)}
+var io=new IntersectionObserver(function(es){c.io++;if(!mq.matches)return;es.forEach(function(x){var d=x.target;if(x.isIntersecting)return;d._m=0;if(d.open&&pend.indexOf(d)<0)pend.push(d)});if(pend.length){if(saf)later();else flush()}dshow()},{threshold:0});
+var band=new IntersectionObserver(function(es){c.io++;if(!mq.matches)return;es.forEach(function(x){var d=x.target.parentNode;if(x.isIntersecting&&!d._m&&!d.open)go(d,true)});dshow()},{rootMargin:'-35% 0px -45% 0px',threshold:0});
+items.forEach(function(d){io.observe(d);band.observe(d.querySelector('summary'))});
+if(saf){addEventListener('scroll',function(){if(pend.length)later()},{passive:true});document.body.addEventListener('scroll',function(){if(pend.length)later()},{passive:true})}
+})();</script>
 </body>
 </html>
