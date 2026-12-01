@@ -12,7 +12,7 @@
   var root = document.documentElement;
   var RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  var P = { sp: 24, dot: 1.6, lw: 1, pull: 150, str: .95, glow: 270, rest: .08, peak: .7, follow: .16 };
+  var P = { sp: 24, dot: 1.6, lw: 1, pull: 150, str: .95, glow: 270, rest: .07, peak: .5, follow: .16 };
   var W = 0, H = 0, dpr = 1, k = 1, sp = 24, R = 190, G = 320;
   var cols = 0, rows = 0, ox = 0, oy = 0, X, Y, A;
   var cx = 0, cy = 0, tx = 0, ty = 0, lastInput = -1e9, mouseIn = false, running = false, visible = true, raf = 0;
@@ -75,12 +75,12 @@
     }
 
     var g = ctx.createRadialGradient(cx, cy, 0, cx, cy, G * .9);
-    g.addColorStop(0, 'rgba(' + cLine + ',.12)');
+    g.addColorStop(0, 'rgba(' + cLine + ',.09)');
     g.addColorStop(.35, 'rgba(' + cLine + ',.06)');
     g.addColorStop(1, 'rgba(' + cLine + ',0)');
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
     var gc = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * .55);
-    gc.addColorStop(0, 'rgba(' + cGold + ',.18)');
+    gc.addColorStop(0, 'rgba(' + cGold + ',.12)');
     gc.addColorStop(1, 'rgba(' + cGold + ',0)');
     ctx.fillStyle = gc; ctx.fillRect(cx - R, cy - R, R * 2, R * 2);
     var gn = ctx.createRadialGradient(cx, cy, 0, cx, cy, 16 * k);
