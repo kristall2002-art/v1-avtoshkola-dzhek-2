@@ -73,7 +73,7 @@ h2{font-size:clamp(26px,3.4vw,38px);line-height:1.15;margin:0 0 10px;font-weight
 .bgfx .b1{width:60vmax;height:60vmax;left:45%;top:-25vmax;background:radial-gradient(circle,#1b524c,transparent 65%);animation:drift1 26s ease-in-out infinite alternate}
 .bgfx .b2{width:50vmax;height:50vmax;left:-20vmax;top:35%;background:radial-gradient(circle,rgba(201,162,39,.45),transparent 65%);animation:drift2 32s ease-in-out infinite alternate}
 .bgfx .b3{width:40vmax;height:40vmax;right:-15vmax;bottom:-15vmax;background:radial-gradient(circle,rgba(63,214,201,.35),transparent 65%);animation:drift1 38s ease-in-out infinite alternate-reverse}
-.bgfx .grid{position:absolute;inset:-48px;background-image:linear-gradient(rgba(132,244,234,.075) 1px,transparent 1px),linear-gradient(90deg,rgba(132,244,234,.075) 1px,transparent 1px);background-size:48px 48px;-webkit-mask-image:radial-gradient(ellipse 85% 75% at 50% 35%,#000 25%,transparent 90%);mask-image:radial-gradient(ellipse 85% 75% at 50% 35%,#000 25%,transparent 90%);animation:gridmove 45s linear infinite;will-change:transform}@keyframes gridmove{from{transform:translate3d(0,0,0)}to{transform:translate3d(48px,48px,0)}}
+.bgfx .bgnet{position:absolute;inset:-48px;background-image:linear-gradient(rgba(132,244,234,.075) 1px,transparent 1px),linear-gradient(90deg,rgba(132,244,234,.075) 1px,transparent 1px);background-size:48px 48px;-webkit-mask-image:radial-gradient(ellipse 85% 75% at 50% 35%,#000 25%,transparent 90%);mask-image:radial-gradient(ellipse 85% 75% at 50% 35%,#000 25%,transparent 90%);animation:gridmove 45s linear infinite;will-change:transform}@keyframes gridmove{from{transform:translate3d(0,0,0)}to{transform:translate3d(48px,48px,0)}}
 @keyframes drift1{to{transform:translate(-12vmax,10vmax) scale(1.15)}}
 @keyframes drift2{to{transform:translate(14vmax,-8vmax) scale(1.1)}}
 @keyframes twinkle{0%,100%{opacity:0;transform:scale(.6)}50%{opacity:.9;transform:scale(1)}}
@@ -81,13 +81,13 @@ h2{font-size:clamp(26px,3.4vw,38px);line-height:1.15;margin:0 0 10px;font-weight
 @keyframes shine{from{background-position:120% 0}to{background-position:-120% 0}}
 .card{transition:transform .25s,border-color .25s}.card:hover{transform:translateY(-3px);border-color:rgba(132,244,234,.35)}
 .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}.rv.on{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.bgfx i,.bgfx .grid,.price b,.plan .amt{animation:none}.rv{opacity:1;transform:none;transition:none}.card:hover{transform:none}}
+@media (prefers-reduced-motion:reduce){.bgfx i,.bgfx .bgnet,.price b,.plan .amt{animation:none}.rv{opacity:1;transform:none;transition:none}.card:hover{transform:none}}
 @media (max-width:860px){.hero{grid-template-columns:1fr}.dev{max-width:560px}.plans,.steps{grid-template-columns:1fr}}
 @media (max-width:420px){body{font-size:16px}.btn{width:100%}.back{padding:8px 12px;font-size:14px}}
 </style>
 </head>
 <body>
-<div class="bgfx" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><u class="grid"></u></div>
+<div class="bgfx" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><u class="bgnet"></u></div>
 <div class="wrap">
 <header class="top"><a class="logo" href="https://vseti-site.ru/" target="_blank" rel="noopener">Все<span>ти</span><small>веб-агентство</small></a><a class="back" href="../">← На сайт «Джек»</a></header>
 
