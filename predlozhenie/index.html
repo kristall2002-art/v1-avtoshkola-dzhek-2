@@ -145,5 +145,15 @@ h2{font-size:clamp(26px,3.4vw,38px);line-height:1.15;margin:0 0 10px;font-weight
 <footer class="foot"><p>Продавец — ИП Золотарев Юрий Николаевич, ИНН 183474446770, ОГРНИП 320183200041847.</p><p>Сайт сделан веб-агентством «Всети» по материалам открытого сайта автошколы. <a href="https://vseti-site.ru/" target="_blank" rel="noopener">Наш сайт</a></p></footer>
 </div>
 <script>(function(){var els=[].slice.call(document.querySelectorAll('.sec .card,.steps li'));if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;els.forEach(function(e){e.classList.add('rv')});var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}})},{rootMargin:'0px 0px -8% 0px'});els.forEach(function(e){io.observe(e)})})();</script>
+<style>.f>p.anim{overflow:hidden;transition:height .45s ease,opacity .45s ease}</style>
+<script>(function(){var mq=matchMedia('(max-width:860px)'),items=[].slice.call(document.querySelectorAll('details.f'));if(!items.length)return;
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){if(mq.matches)items.forEach(function(d){d.open=true});return}
+function fin(p,cb){var t,f=function(e){if(e&&e.target!==p)return;p.removeEventListener('transitionend',f);clearTimeout(t);p.style.height='';p.style.opacity='';p.classList.remove('anim');if(cb)cb()};t=setTimeout(f,650);p.addEventListener('transitionend',f)}
+function op(d){if(d.open)return;var p=d.querySelector('p');d.open=true;p.classList.add('anim');p.style.height='0px';p.style.opacity='0';p.offsetHeight;p.style.height=p.scrollHeight+'px';p.style.opacity='1';fin(p)}
+function cl(d){var p=d.querySelector('p');p.classList.add('anim');p.style.height=p.scrollHeight+'px';p.offsetHeight;p.style.height='0px';p.style.opacity='0';fin(p,function(){d.open=false})}
+items.forEach(function(d){d.querySelector('summary').addEventListener('click',function(e){e.preventDefault();d.dataset.auto='1';d.open?cl(d):op(d)})});
+if(!('IntersectionObserver' in window))return;
+var io=new IntersectionObserver(function(es){if(!mq.matches)return;es.forEach(function(x){var d=x.target.parentNode;if(!x.isIntersecting||d.dataset.auto)return;if(x.boundingClientRect.top<innerHeight*.2)return;d.dataset.auto='1';io.unobserve(x.target);op(d)})},{rootMargin:'0px 0px -50% 0px'});
+items.forEach(function(d){io.observe(d.querySelector('summary'))})})();</script>
 </body>
 </html>
